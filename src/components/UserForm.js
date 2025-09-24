@@ -31,47 +31,36 @@ const UserForm = ({ onSubmit, existingUser }) => {
         <h5 className="card-title text-center mb-3">
           {existingUser ? "✏️ Edit User" : "➕ Add New User"}
         </h5>
-        <form onSubmit={handleSubmit}>
-          <div className="mb-3">
-            <label className="form-label">Full Name</label>
-            <input
-              className="form-control"
-              name="name"
-              value={form.name}
-              placeholder="Enter full name"
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="mb-3">
-            <label className="form-label">Email Address</label>
-            <input
-              type="email"
-              className="form-control"
-              name="email"
-              value={form.email}
-              placeholder="Enter email"
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="mb-3">
-            <label className="form-label">Department</label>
-            <input
-              className="form-control"
-              name="department"
-              value={form.department}
-              placeholder="Enter department"
-              onChange={handleChange}
-            />
-          </div>
-
-          <button className="btn btn-primary w-100" type="submit">
-            {existingUser ? "Update User ✅" : "Add User 🚀"}
-          </button>
-        </form>
-      </div>
-    </div>
+    <form onSubmit={handleSubmit} className="mb-4">
+      <label className="form-label">Full Name</label>
+      <input
+        className="form-control mb-2"
+        name="name"
+        value={form.name}
+        placeholder="Full Name"
+        onChange={handleChange}
+      />
+      <label className="form-label">Email</label>
+      <input
+        className="form-control mb-2"
+        name="email"
+        value={form.email}
+        placeholder="Email"
+        onChange={handleChange}
+      />
+      <label className="form-label">Department</label>
+      <input
+        className="form-control mb-2"
+        name="department"
+        value={form.department}
+        placeholder="Department"
+        onChange={handleChange}
+      />
+      <button className="btn btn-primary w-100" type="submit">
+        {existingUser ? "Update User" : "Add User"}
+      </button>
+    </form>
+    </div></div>
   );
 };
 
